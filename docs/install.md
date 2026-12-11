@@ -1,12 +1,14 @@
 # 安装指南：美食守卫战
 
-最新预览版：<https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/tag/v0.1.0-preview>
+- **网页版（iPhone / iPad / 任意手机或电脑浏览器）**：<https://mayeugenefuture-dotcom.github.io/ios-4c3e/>
+- **安卓 APK 直链**：<https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/download/v0.1.0-preview/foodguard-v0.1.0-debug.apk>
+- **Release 页**：<https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/tag/v0.1.0-preview>
 
-> 仓库目前是**私有**的：Release 页面和下载链接需要在浏览器里登录一个有本仓库访问权限的 GitHub 账号才能打开。
+> 仓库已公开，以上链接**无需登录 GitHub** 即可打开和下载。
 
 ## 安卓（APK）
 
-1. 用手机浏览器打开上面的 Release 页面（先登录 GitHub），下载附件
+1. 用手机浏览器打开上面的 Release 页面（无需登录），下载附件
    **foodguard-v0.1.0-debug.apk**
    （直链：<https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/download/v0.1.0-preview/foodguard-v0.1.0-debug.apk>）。
    也可以在电脑上下载后用数据线 / 微信 / 网盘传到手机。
@@ -27,21 +29,23 @@
 
 iOS 不能安装 APK，可以选择下面任一方式。
 
-### 方式一：网页版（PWA，添加到主屏幕）——最简单
+### 方式一：网页版（PWA，添加到主屏幕）——最简单，推荐
 
-1. 用 **Safari** 打开游戏网址（见下方“网页版部署状态”）。
-2. 点底部「分享」按钮 → 「**添加到主屏幕**」→「添加」。
-3. 从主屏幕图标启动即为全屏横屏游戏，首次打开后可离线玩（Service Worker 缓存）。
+网址：**<https://mayeugenefuture-dotcom.github.io/ios-4c3e/>**
 
-**网页版部署状态**：仓库已包含 `.github/workflows/pages.yml`（push 到 main 或手动触发时构建 `dist/` 并部署到
-GitHub Pages）。但目前仓库为**私有**且账号计划不支持私有仓库的 Pages（GitHub API 返回
-“Your current plan does not support GitHub Pages for this repository”），所以**暂未上线**。可选方案：
+1. 在 iPhone 上用 **Safari** 打开上面的网址（必须是 Safari，其他浏览器无法“添加到主屏幕”为全屏应用）。
+2. 点底部工具栏中间的「**分享**」按钮（方框加向上箭头）。
+3. 在弹出菜单里下滑，选「**添加到主屏幕**」，名称保持「美食守卫战」，点右上角「**添加**」。
+4. 回到桌面，点「美食守卫战」图标启动：全屏运行，**把手机横过来玩**（建议关闭“竖排方向锁定”）。
+5. 首次打开后游戏会被缓存（Service Worker），之后**没网也能玩**；存档保存在本机。
 
-- 把仓库设为 public（或升级 GitHub Pro），在 Settings → Pages → Source 选择 “GitHub Actions”，
-  合并到 main 后工作流自动部署，网址为 `https://mayeugenefuture-dotcom.github.io/ios-4c3e/`；
-- 或把 `npm run build` 生成的 `dist/` 上传到任意 HTTPS 静态托管（Netlify / Vercel / Cloudflare Pages 等，`base` 为 `./`，子路径可用）。
+说明：
 
-> 注意：PWA 必须通过 **HTTPS** 访问，Service Worker 才会注册、才能离线运行。
+- 网页版由 GitHub Actions（`.github/workflows/pages.yml`）在每次 push 到 main 时自动构建并部署到 GitHub Pages，
+  也可在 Actions 页面手动触发（workflow_dispatch）。
+- 删除主屏幕图标或在「设置 → Safari → 高级 → 网站数据」中清除该站点数据会清空存档。
+- 更新：网页版发布新版本后，从主屏幕打开一次即会在后台更新，下次启动生效。
+- PWA 需要 **HTTPS** 才能注册 Service Worker；自己部署时把 `npm run build` 的 `dist/` 放到任意 HTTPS 静态托管即可（`base` 为 `./`，子路径可用）。
 
 ### 方式二：Xcode 连线安装（原生 App，免费 Apple ID 即可）
 

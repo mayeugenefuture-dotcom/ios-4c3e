@@ -23,11 +23,13 @@
 
 ## 下载安装
 
-- **安卓 APK**：[Release v0.1.0-preview](https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/tag/v0.1.0-preview) →
-  [foodguard-v0.1.0-debug.apk](https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/download/v0.1.0-preview/foodguard-v0.1.0-debug.apk)，
-  下载后允许「安装未知来源应用」即可安装（仓库私有，需登录 GitHub）。
-- **iPhone**：网页版 PWA（Safari → 分享 → 添加到主屏幕），或用 Xcode + Apple ID 连线安装 / TestFlight。
-  GitHub Pages 工作流见 `.github/workflows/pages.yml`（当前私有仓库计划不支持 Pages，暂未上线）。
+- **在线玩 / iPhone**：<https://mayeugenefuture-dotcom.github.io/ios-4c3e/>
+  iPhone 用 **Safari** 打开 → 点「分享」→「**添加到主屏幕**」→「添加」，从桌面图标启动，横屏游玩，首次加载后可离线。
+- **安卓 APK**（无需登录即可下载）：[foodguard-v0.1.0-debug.apk](https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/download/v0.1.0-preview/foodguard-v0.1.0-debug.apk)
+  （[Release v0.1.0-preview](https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/tag/v0.1.0-preview)），
+  下载后允许「安装未知来源应用」即可安装。
+- **iPhone 原生 App**：也可用 Xcode + Apple ID 连线安装或 TestFlight。
+- 网页版由 `.github/workflows/pages.yml` 在 push 到 main 时自动部署到 GitHub Pages。
 
 完整步骤见 [docs/install.md](docs/install.md)。
 
