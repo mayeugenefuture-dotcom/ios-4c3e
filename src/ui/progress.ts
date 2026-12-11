@@ -1,6 +1,7 @@
 /**
  * 进度/设置的最小接口。UI 只依赖这里，集成时用 setProgressStore 接上 src/save 的实现。
  */
+import type { DefenderId } from '../core/types';
 import { LEVEL_COUNT } from '../data/levels';
 
 export interface Settings {
@@ -17,6 +18,8 @@ export interface ProgressStore {
   isLevelCleared(id: number): boolean;
   /** 标记通关（同时解锁下一关） */
   markLevelCleared(id: number): void;
+  /** 已解锁的防御者；未实现时视为关卡配置里的全部可用 */
+  getUnlockedDefenders?(): DefenderId[];
   getSettings(): Settings;
   setSettings(patch: Partial<Settings>): void;
 }

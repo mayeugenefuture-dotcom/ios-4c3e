@@ -23,7 +23,8 @@ describe('cardView', () => {
     sim.place('cornShooter', 0, 0); // 150 - 100 = 50
     expect(cardView(sim.getState(), level1, 'toaster').status).toBe('ready');
     sim.place('toaster', 1, 0); // 0
-    sim.update(DEFENDERS.toaster.cooldown + 1);
+    // 正式 sim 会把单帧 dt 截断到 maxFrameDt，需逐帧推进
+    for (let t = 0; t < DEFENDERS.toaster.cooldown + 1; t += 0.05) sim.update(0.05);
     expect(cardView(sim.getState(), level1, 'toaster').status).toBe('expensive');
     expect(cardView(sim.getState(), level1, 'sushiGatling').status).toBe('locked');
   });

@@ -11,7 +11,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="screen-orientation" content="landscape" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#1d1410" />
+    <meta name="apple-mobile-web-app-title" content="美食守卫战" />
+    <meta name="application-name" content="美食守卫战" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>美食守卫战</title>
     <style>
       html,
@@ -47,5 +52,19 @@
   <body oncontextmenu="return false">
     <canvas id="game"></canvas>
     <script type="module" src="/src/main.ts"></script>
+    <script>
+      // PWA：仅在浏览器（非 Capacitor 原生壳）且 https / localhost 下注册 Service Worker；
+      // 开发服务器（MODE=development）下不注册，避免缓存优先策略吃掉 HMR 模块
+      if (
+        '%MODE%' === 'production' &&
+        'serviceWorker' in navigator &&
+        !window.Capacitor &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>

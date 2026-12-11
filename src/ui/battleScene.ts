@@ -18,8 +18,8 @@ import { LEVELS, getLevel } from '../data/levels';
 import { drawDefender } from '../render/defenders';
 import { GameRenderer, dropScreenPos } from '../render/gameRenderer';
 import { fillRoundRect, font, outlinedText } from '../render/shapes';
-import { playMusic, playSfx, type SfxName } from './audioHooks';
-import { cardView, nextLevelId, waveBannerText, waveFlagPositions } from './battleLogic';
+import { playEffectEvents, playMusic, playSfx, type SfxName } from './audioHooks';
+import { availableCards, cardView, nextLevelId, waveBannerText, waveFlagPositions } from './battleLogic';
 import {
   drawCard,
   drawEnergyBox,
@@ -98,6 +98,8 @@ export class BattleScene implements Scene {
   private popup = new ButtonGroup();
   private resultShownAt = 0;
   private unsubs: Array<() => void> = [];
+  /** 本关可用且存档里已解锁的防御者 */
+  private cardList: DefenderId[] = [];
 
   enter(params?: unknown): void {
     const p = params as Partial<BattleParams> | undefined;
@@ -109,6 +111,7 @@ export class BattleScene implements Scene {
       this.energyBump = 1;
     };
     this.flags = waveFlagPositions(this.level);
+    this.cardList = availableCards(this.level, getProgress().getUnlockedDefenders?.());
     this.banners.push({ text: `第 ${this.level.id} 关 · ${this.level.name}`, color: '#fff8e8', t: 0, dur: 2.6 });
     playMusic('battle');
 
@@ -259,15 +262,16 @@ export class BattleScene implements Scene {
   }
 
   private handleEvents(state: Readonly<GameState>): void {
+    const handled = playEffectEvents(state.events);
     for (const ev of state.events) {
-      const sfx = EVENT_SFX[ev.type];
+      const sfx = handled ? undefined : EVENT_SFX[ev.type];
       if (sfx) playSfx(sfx);
       if (ev.type === 'energyCollected') this.inflightEnergy += ev.value;
       if (ev.type === 'waveStarted') {
         const text = waveBannerText(ev.flag, ev.final);
         if (text) {
           this.banners.push({ text, color: '#ff4a3a', t: 0, dur: 3 });
-          playSfx('bigWave');
+          if (!handled) playSfx('bigWave');
         }
       }
     }
@@ -276,7 +280,7 @@ export class BattleScene implements Scene {
   // ───────────── 输入 ─────────────
 
   private cards(): DefenderId[] {
-    return this.level.availableDefenders;
+    return this.cardList;
   }
 
   private cardRects() {

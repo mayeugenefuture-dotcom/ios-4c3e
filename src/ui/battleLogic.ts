@@ -47,3 +47,14 @@ export function waveBannerText(flag: boolean, final: boolean): string | null {
 export function nextLevelId(levels: readonly LevelDef[], id: number): number | null {
   return levels.some((l) => l.id === id + 1) ? id + 1 : null;
 }
+
+/**
+ * 本关卡片列表：关卡可用 ∩ 存档已解锁（保持关卡顺序）。
+ * unlocked 缺省或交集为空时回退为关卡全部可用，避免无卡可用。
+ */
+export function availableCards(level: LevelDef, unlocked?: readonly DefenderId[] | null): DefenderId[] {
+  if (!unlocked) return [...level.availableDefenders];
+  const set = new Set(unlocked);
+  const list = level.availableDefenders.filter((d) => set.has(d));
+  return list.length > 0 ? list : [...level.availableDefenders];
+}
