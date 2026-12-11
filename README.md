@@ -8,6 +8,29 @@
 - 单机运行，存档使用 `localStorage`，无后端、无数据库
 - 横屏，逻辑分辨率 **1280×720**，运行时等比缩放（letterbox）并适配 devicePixelRatio
 
+## 截图
+
+| 标题 | 选关 |
+| --- | --- |
+| ![标题](docs/screenshots/01-title.png) | ![选关](docs/screenshots/02-level-select.png) |
+| **战斗中** | **战斗中（后期）** |
+| ![战斗](docs/screenshots/03-battle.png) | ![战斗](docs/screenshots/04-battle-later.png) |
+| **暂停** | **失败结算** |
+| ![暂停](docs/screenshots/06-paused.png) | ![结算](docs/screenshots/05-result-lose.png) |
+
+截图由 `node scripts/screenshot.mjs` 自动生成（Playwright，844×390 @2x，需先 `npm run build` 并
+`npm i --no-save playwright && npx playwright install chromium`）。
+
+## 下载安装
+
+- **安卓 APK**：[Release v0.1.0-preview](https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/tag/v0.1.0-preview) →
+  [foodguard-v0.1.0-debug.apk](https://github.com/mayeugenefuture-dotcom/ios-4c3e/releases/download/v0.1.0-preview/foodguard-v0.1.0-debug.apk)，
+  下载后允许「安装未知来源应用」即可安装（仓库私有，需登录 GitHub）。
+- **iPhone**：网页版 PWA（Safari → 分享 → 添加到主屏幕），或用 Xcode + Apple ID 连线安装 / TestFlight。
+  GitHub Pages 工作流见 `.github/workflows/pages.yml`（当前私有仓库计划不支持 Pages，暂未上线）。
+
+完整步骤见 [docs/install.md](docs/install.md)。
+
 ## 角色
 
 | 防御者 | 说明 | 怪物 | 说明 |
